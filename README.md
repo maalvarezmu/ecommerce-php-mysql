@@ -1,16 +1,22 @@
-# Tienda en línea
+# Tienda en Línea — E-commerce Full-Stack
 
-El propósito de este proyecto es recrear una tienda en línea de ropa donde los usuarios puedan registrarse, iniciar sesión, agregar productos a su carrito de compras y realizar pedidos. El proyecto está desarrollado con PHP, MySQL y Tailwind CSS.
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
+![Apache](https://img.shields.io/badge/Apache-D22128?style=flat&logo=apache&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)
+
+Tienda en línea de ropa donde los usuarios pueden registrarse, iniciar sesión, agregar productos a su carrito y realizar pedidos. Desarrollado con PHP, MySQL y Tailwind CSS.
 
 ## Funcionalidades
 
-_Registro e Inicio de Sesión Seguros:_ Se implementó encriptación de contraseñas y medidas de seguridad contra ataques de SQL injection para garantizar la integridad de los datos de los usuarios.
+**Registro e inicio de sesión seguros** - Contraseñas encriptadas y protección contra ataques de SQL injection para garantizar la integridad de los datos de los usuarios.
 
-_Carrito de compras:_ Los usuarios podrán una vez iniciada la sesión agregar productos a su carrito de compras, donde también podrán eliminar productos del mismo o aumentar o disminuir la cantidad de productos que desean comprar.
+**Carrito de compras** - Los usuarios autenticados pueden agregar productos, eliminarlos o ajustar la cantidad deseada.
 
-_Pedidos:_ Los usuarios podrán realizar pedidos de los productos que tengan en su carrito de compras, donde se les mostrará un resumen de su pedido y podrán elegir la dirección de envío.
+**Pedidos** - Flujo completo de checkout: resumen del pedido y selección de dirección de envío.
 
-_Administración:_ Los administradores podrán agregar, editar y eliminar productos de la tienda, editar y agregar categorías, así como también podrán ver los pedidos realizados por los usuarios y cambiar su estado.
+**Panel de administración** - Gestión de productos y categorías, y visualización/actualización del estado de los pedidos realizados por los usuarios.
 
 ## Vista previa
 
@@ -18,36 +24,34 @@ _Administración:_ Los administradores podrán agregar, editar y eliminar produc
 
 ## Comenzando
 
-1. Clona este repositorio en tu máquina local o descargar la carpeta comprimida del proyecto:
-
-   ```bash
-   git clone https://github.com/drifterDev/online-store.git
-   ```
-
 ### Prerrequisitos
 
-Antes de comenzar, asegúrate de tener instalado `npm` en tu sistema. Si no lo tienes instalado, puedes descargarlo e instalarlo desde [el sitio web oficial de Node.js](https://nodejs.org/).
-
-También necesitarás tener instalado `composer` en tu sistema. Si no lo tienes instalado, puedes descargarlo e instalarlo desde [el sitio web oficial de Composer](https://getcomposer.org/).
-
-Además, ten en cuenta que para ejecutar este proyecto de manera completa, necesitarás tener PHP y un servidor MySQL configurado en tu entorno de desarrollo. Asegúrate de que tu servidor PHP esté funcionando correctamente y que tengas acceso a una base de datos MySQL para que todas las funcionalidades del proyecto se ejecuten sin problemas.
+- [npm](https://nodejs.org/) — Gestor de paquetes de Node.js
+- [Composer](https://getcomposer.org/) — Gestor de dependencias de PHP
+- Servidor PHP y una base de datos MySQL configurados en tu entorno de desarrollo
 
 ### Instalación
 
-1. Descargar las dependencias necesarias del proyecto:
+1. Clona este repositorio:
+
+   ```bash
+   git clone https://github.com/maalvarezmu/ecommerce-php-mysql
+   ```
+
+2. Instala las dependencias:
 
    ```bash
    npm install
    composer install
    ```
 
-2. Ejecutar el comando para compilar los archivos de Tailwind CSS:
+3. Compila los estilos de Tailwind CSS:
 
    ```bash
    npm run build
    ```
 
-3. Configurar la conexión a la base de datos en el archivo `config/Database.php`:
+4. Configura la conexión a la base de datos en `config/Database.php`:
 
    ```php
    define("SERVER", "localhost");
@@ -56,26 +60,26 @@ Además, ten en cuenta que para ejecutar este proyecto de manera completa, neces
    define("PASSWORD", "tu_contraseña");
    ```
 
-4. Ejecutar el script SQL `database/database.sql` en tu servidor MySQL para crear la base de datos y las tablas necesarias para el proyecto (Recuerda cambiar el valor de nombre_de_la_base_de_datos).
+5. Ejecuta el script SQL `database/database.sql` en tu servidor MySQL para crear la base de datos y las tablas necesarias.
 
-5. Asegúrate de crear la carpeta `uploads` en el directorio `public/img` del proyecto. También asegúrate de darle los permisos necesarios a la carpeta `uploads` para que el servidor pueda escribir y leer archivos en ella. Esta carpeta es necesaria para almacenar las imágenes de los productos.
+6. Crea la carpeta `uploads` dentro de `public/img` y asegúrate de darle permisos de lectura/escritura al servidor — se usa para almacenar las imágenes de los productos.
 
 ## Iniciar el proyecto
 
-El proyecto fue hecho para practicar los virtual hosts de apache, por lo que para acceder al proyecto se debe configurar un virtual host en el servidor apache.
+El proyecto fue diseñado para practicar Virtual Hosts de Apache, por lo que se necesita configurar uno para acceder a la aplicación.
 
-## Virtual host en Windows con xampp
+<details>
+<summary><strong>Configuración en Windows (XAMPP)</strong></summary>
 
-1. Verificar que la siguiente línea este descomentada de `httpd.conf` del servidor apache
+1. Verifica que esta línea esté descomentada en `httpd.conf`:
 
    ```bash
-   # Virtual hosts
    LoadModule vhost_alias_module modules/mod_vhost_alias.so
    ```
 
-2. Acceder a la carpeta de instalación de xamp e ir a la carpeta `apache/conf/extra/httpd-vhosts.conf` y agregar lo siguiente:
+2. En `apache/conf/extra/httpd-vhosts.conf`, agrega:
 
-   ```bash
+   ```apache
    <VirtualHost *:80>
        DocumentRoot "C:\xampp\htdocs\nombre_del_proyecto\public"
        ServerName nombre_del_proyecto.test
@@ -84,60 +88,64 @@ El proyecto fue hecho para practicar los virtual hosts de apache, por lo que par
            Options Indexes FollowSymLinks
            AllowOverride All
            Require all granted
-        </Directory>
+       </Directory>
    </VirtualHost>
    ```
 
-3. Ya apache reconoce la url, pero para que el navegador también lo reconozca hay que acceder a la siguiente ruta `C:\Windows\System32\drivers\etc` y editar el archivo `hosts` agregando la siguiente línea:
+3. Edita `C:\Windows\System32\drivers\etc\hosts` y agrega:
 
    ```bash
    127.0.0.1 nombre_del_proyecto.test
    ```
 
-4. Reiniciar el servidor apache y acceder al proyecto utilizando la URL `http://nombre_del_proyecto.test`.
+4. Reinicia Apache y accede a `http://nombre_del_proyecto.test`.
 
-## Virtual host en Linux con httpd
+</details>
 
-1. Acceder a la carpeta de instalación de httpd e ir a la carpeta `/etc/httpd/conf/httpd.conf` y agregar lo siguiente:
+<details>
+<summary><strong>Configuración en Linux (httpd)</strong></summary>
 
-   ```bash
+1. En `/etc/httpd/conf/httpd.conf`, agrega:
+
+   ```apache
    <VirtualHost *:80>
-    DocumentRoot "/var/www/html/nombre_del_proyecto/public"
-    ServerName nombre_del_proyecto.test
-    ServerAlias www.nombre_del_proyecto.test
-    <Directory "/var/www/html/nombre_del_proyecto/public">
-        Options Indexes FollowSymLinks
-        AllowOverride all
-        Require all granted
-        DirectoryIndex index.php
-    </Directory>
+       DocumentRoot "/var/www/html/nombre_del_proyecto/public"
+       ServerName nombre_del_proyecto.test
+       ServerAlias www.nombre_del_proyecto.test
+       <Directory "/var/www/html/nombre_del_proyecto/public">
+           Options Indexes FollowSymLinks
+           AllowOverride all
+           Require all granted
+           DirectoryIndex index.php
+       </Directory>
    </VirtualHost>
    ```
 
-2. Ya apache reconoce la url, pero para que el navegador también lo reconozca hay que acceder a la siguiente ruta `/etc/hosts` y editar el archivo `hosts` agregando la siguiente línea:
+2. Edita `/etc/hosts` y agrega:
 
    ```bash
    127.0.0.1   www.nombre_del_proyecto.test nombre_del_proyecto.test
    ```
 
-3. Reiniciar el servidor apache
+3. Reinicia Apache:
 
    ```bash
    sudo systemctl restart httpd
    ```
 
-4. Abrir el navegador web y acceder al proyecto utilizando la URL `http://nombre_del_proyecto.test`.
+4. Accede a `http://nombre_del_proyecto.test`.
+
+</details>
 
 ## Construido con
 
-- [Tailwind CSS](https://tailwindcss.com/) - El framework CSS utilizado
-- [MySQL](https://www.mysql.com/) - Gestor de base de datos
-- [PHP](https://www.php.net/) - Lenguaje de programación utilizado en el backend
+- [PHP](https://www.php.net/) — Lenguaje de backend
+- [MySQL](https://www.mysql.com/) — Gestor de base de datos
+- [Tailwind CSS](https://tailwindcss.com/) — Framework CSS
 
 ## Más vistas previas
 
 ![Vista previa 2](./public/img/preview2.png)
-
 ![Vista previa 3](./public/img/preview3.png)
 
 ## Contribuyendo
