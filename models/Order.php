@@ -106,8 +106,13 @@ class Order
   public function getOne()
   {
     try {
-      $sql = "SELECT * FROM pedidos WHERE id = {$this->getId()}";
-      $result = $this->database->query($sql);
+      $sql = "SELECT * FROM pedidos WHERE id = ?";
+      $stmt = $this->database->prepare($sql);
+      $id = $this->getId();
+      $stmt->bind_param("i", $id);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      $stmt->close();
       return $result->fetch_object();
     } catch (\Throwable $th) {
       return false;
@@ -117,8 +122,13 @@ class Order
   public function getOneByUserId()
   {
     try {
-      $sql = "SELECT * FROM pedidos WHERE usuario_id = {$this->getUserId()} ORDER BY id DESC LIMIT 1";
-      $result = $this->database->query($sql);
+      $sql = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY id DESC LIMIT 1";
+      $stmt = $this->database->prepare($sql);
+      $user_id = $this->getUserId();
+      $stmt->bind_param("i", $user_id);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      $stmt->close();
       return $result->fetch_object();
     } catch (\Throwable $th) {
       return false;
@@ -128,8 +138,13 @@ class Order
   public function getAllByUserId()
   {
     try {
-      $sql = "SELECT * FROM pedidos WHERE usuario_id = {$this->getUserId()} ORDER BY id ASC";
-      $result = $this->database->query($sql);
+      $sql = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY id ASC";
+      $stmt = $this->database->prepare($sql);
+      $user_id = $this->getUserId();
+      $stmt->bind_param("i", $user_id);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      $stmt->close();
       return $result;
     } catch (\Throwable $th) {
       return false;

@@ -79,9 +79,14 @@ class Category
   public function getOne()
   {
     try {
-      $sql = "SELECT * FROM categorias WHERE id = {$this->getId()}";
-      $category = $this->database->query($sql);
-      return $category->fetch_object();
+      $sql = "SELECT * FROM categorias WHERE id = ?";
+      $stmt = $this->database->prepare($sql);
+      $id = $this->getId();
+      $stmt->bind_param("i", $id);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      $stmt->close();
+      return $result->fetch_object();
     } catch (\Throwable $th) {
       return false;
     }

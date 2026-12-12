@@ -110,9 +110,14 @@ class Product
   public function getOne()
   {
     try {
-      $sql = "SELECT * FROM productos WHERE id = {$this->getId()}";
-      $product = $this->database->query($sql);
-      return $product->fetch_object();
+      $sql = "SELECT * FROM productos WHERE id = ?";
+      $stmt = $this->database->prepare($sql);
+      $id = $this->getId();
+      $stmt->bind_param("i", $id);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      $stmt->close();
+      return $result->fetch_object();
     } catch (\Throwable $th) {
       return false;
     }
@@ -127,9 +132,18 @@ class Product
 
   public function getAllCategory()
   {
-    $sql = "SELECT p.*, c.nombre AS 'categoria' FROM productos p INNER JOIN categorias c ON p.categoria_id = c.id WHERE p.categoria_id = {$this->category_id} AND p.stock>0 ORDER BY id ASC";
-    $products = $this->database->query($sql);
-    return $products;
+    try {
+      $sql = "SELECT p.*, c.nombre AS 'categoria' FROM productos p INNER JOIN categorias c ON p.categoria_id = c.id WHERE p.categoria_id = ? AND p.stock>0 ORDER BY id ASC";
+      $stmt = $this->database->prepare($sql);
+      $category_id = $this->getCategoryId();
+      $stmt->bind_param("i", $category_id);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      $stmt->close();
+      return $result;
+    } catch (\Throwable $th) {
+      return false;
+    }
   }
 
   public function save()
