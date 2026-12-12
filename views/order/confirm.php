@@ -1,16 +1,8 @@
-<!-- Autor: Mateo Álvarez Murillo
-Fecha de creación: 2023
-
-Este código se proporciona bajo la Licencia MIT.
-Para más información, consulta el archivo LICENSE en la raíz del repositorio. -->
 <?php
 
 use Helpers\Utils; ?>
 <div class="tabla">
   <h1>Tu pedido se ha confirmado</h1>
-  <!-- <div class="flex justify-center">
-    <div class="alerta alerta-exito">Se ha guardado el pedido</div>
-  </div> -->
   <p class="px-16 text-center">
     Una vez se haya confirmado el pago, se enviará el pedido a la dirección que has indicado.
   </p>

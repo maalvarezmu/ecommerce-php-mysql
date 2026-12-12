@@ -1,11 +1,5 @@
 <?php
 
-// Autor: Mateo Álvarez Murillo
-// Fecha de creación: 2023
-
-// Este código se proporciona bajo la Licencia MIT.
-// Para más información, consulta el archivo LICENSE en la raíz del repositorio.
-
 namespace Controllers;
 
 use Models\Order;
@@ -66,7 +60,7 @@ class OrderController
 
     $cart = $_SESSION["cart"];
     $pasa = false;
-    foreach ($cart as  $index => $product) {
+    foreach ($cart as $index => $product) {
       $product_id = $product["product"]->id;
       $units = $product["units"];
 
@@ -106,7 +100,7 @@ class OrderController
     }
 
     $order_id = $order->getId();
-    foreach ($cart as  $index => $product) {
+    foreach ($cart as $index => $product) {
       $product_id = $product["product"]->id;
       $units = $product["units"];
       $actual = new Order_has_product();
@@ -136,7 +130,7 @@ class OrderController
   {
     Utils::isIdentity();
     $order = new Order();
-    $order->setUserId($_SESSION["user"]["id"]);;
+    $order->setUserId($_SESSION["user"]["id"]);
     $order = $order->getOneByUserId();
     $temporal = new Order();
     $temporal->setId($order->id);
@@ -171,7 +165,6 @@ class OrderController
     $user = new User();
     $user->setId($order->usuario_id);
     $user = $user->getOne();
-    // var_dump($user);
     if (($_SESSION["user"]["id"] != $order->usuario_id && !isset($_SESSION["admin"])) || !is_object($order) || $order == false || $user == false) {
       header("Location: ../../");
       exit();

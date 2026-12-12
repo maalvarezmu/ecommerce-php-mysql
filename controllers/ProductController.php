@@ -1,11 +1,5 @@
 <?php
 
-// Autor: Mateo Álvarez Murillo
-// Fecha de creación: 2023
-
-// Este código se proporciona bajo la Licencia MIT.
-// Para más información, consulta el archivo LICENSE en la raíz del repositorio.
-
 namespace Controllers;
 
 use Models\Product;
@@ -68,7 +62,6 @@ class ProductController
         $errors++;
       }
 
-      // Imagen
       $file = $_FILES["image"] ?? false;
       $filename = $file["name"] ?? false;
       $mimetype = $file["type"] ?? false;
@@ -79,7 +72,6 @@ class ProductController
         $_SESSION["errors"]["create-product-image"] = "Imagen ingresada no es valida.";
         $errors++;
       }
-      echo __DIR__. "/img/uploads/" . $filename;
 
       if ($errors == 0) {
         $producto = new Product();
@@ -158,7 +150,6 @@ class ProductController
         $errors++;
       }
 
-      // Imagen
       $file = $_FILES["image"] ?? false;
       $filename = $file["name"] ?? false;
       $mimetype = $file["type"] ?? false;

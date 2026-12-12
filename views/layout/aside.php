@@ -1,15 +1,9 @@
-<!-- Autor: Mateo Álvarez Murillo
-Fecha de creación: 2023
-
-Este código se proporciona bajo la Licencia MIT.
-Para más información, consulta el archivo LICENSE en la raíz del repositorio. -->
 <section class="mx-6 flex flex-col md:flex-row md:min-h-[24rem]">
   <?php
 
   use Helpers\Utils;
 
   $stats = Utils::statsCart(); ?>
-  <!-- Aside -->
   <aside class="w-full md:max-w-md md:w-[20%] ">
     <div id="login">
       <div class=" inline w-64 h-1"></div>

@@ -1,8 +1,3 @@
-<!-- Autor: Mateo Álvarez Murillo
-Fecha de creación: 2023
-
-Este código se proporciona bajo la Licencia MIT.
-Para más información, consulta el archivo LICENSE en la raíz del repositorio. -->
 <?php if (isset($product) && isset($category) && $category) : ?>
   <main class=" w-full">
     <div class="titulo">
@@ -19,7 +14,7 @@ Para más información, consulta el archivo LICENSE en la raíz del repositorio.
           <a href="../../cart/add&id=<?= $product->id ?>" class="boton text-center">Comprar</a>
         <?php endif; ?>
       </div>
-  </main>
+    </main>
 <?php else : ?>
   <?php header("Location: ../../product/404") ?>
 <?php endif; ?>
