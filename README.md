@@ -1,4 +1,4 @@
-# Tienda en Línea — E-commerce Full-Stack
+# Online Clothing Store: full-stack e-commerce without a framework
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
@@ -6,159 +6,155 @@
 ![Apache](https://img.shields.io/badge/Apache-D22128?style=flat&logo=apache&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)
 
-Tienda en línea de ropa donde los usuarios pueden registrarse, iniciar sesión, agregar productos a su carrito y realizar pedidos. Desarrollado con PHP, MySQL y Tailwind CSS.
+> A complete online store, from product catalog to order tracking, built in plain PHP with its own MVC structure to understand what frameworks do behind the scenes.
 
-## Funcionalidades
+## Why it matters
 
-**Registro e inicio de sesión seguros** - Contraseñas encriptadas y protección contra ataques de SQL injection para garantizar la integridad de los datos de los usuarios.
+Routing, sessions, data access, permissions and order logic are written by hand here. That makes every moving part of a web application visible: how a URL reaches a controller, how a cart survives between requests, and how an order changes the inventory.
 
-**Carrito de compras** - Los usuarios autenticados pueden agregar productos, eliminarlos o ajustar la cantidad deseada.
+| At a glance | |
+|---|---|
+| **Type** | Practice project for PHP, MVC and Apache virtual hosts |
+| **Architecture** | Front controller and MVC, PSR-4 autoloading |
+| **Roles** | Customer and administrator |
+| **Interface** | Spanish, prices in Colombian pesos |
 
-**Pedidos** - Flujo completo de checkout: resumen del pedido y selección de dirección de envío.
+## Preview
 
-**Panel de administración** - Gestión de productos y categorías, y visualización/actualización del estado de los pedidos realizados por los usuarios.
+**Home: a selection of products in stock**
 
-## Vista previa
+![Store home page](./public/img/preview.png)
 
-![Vista previa 1](./public/img/preview.png)
+**Shopping cart**
 
-## Comenzando
+![Cart with quantities and total](./public/img/preview2.png)
 
-### Prerrequisitos
+**Product detail**
 
-- [npm](https://nodejs.org/) — Gestor de paquetes de Node.js
-- [Composer](https://getcomposer.org/) — Gestor de dependencias de PHP
-- Servidor PHP y una base de datos MySQL configurados en tu entorno de desarrollo
+![Product detail page](./public/img/preview3.png)
 
-### Instalación
+## Features
 
-1. Clona este repositorio:
+### Customer
+- Sign up and log in.
+- Browse products by category and open their detail page.
+- Add products to the cart, change quantities, remove items or empty it.
+- Check out with department, city and address.
+- Review past orders and their status.
 
-   ```bash
-   git clone https://github.com/maalvarezmu/ecommerce-php-mysql
-   ```
+### Administrator
+- Manage products, including price, stock and image.
+- Create and rename categories.
+- See every order and move it through its states.
 
-2. Instala las dependencias:
+## Architecture
 
-   ```bash
-   npm install
-   composer install
-   ```
+```mermaid
+flowchart LR
+    B([Browser]) --> A[Apache<br/>rewrite rules]
+    A --> F[public/index.php<br/>front controller]
+    F --> C[Controllers]
+    C --> M[Models]
+    M --> D[(MySQL)]
+    C --> V[Views]
+    V --> B
+```
 
-3. Compila los estilos de Tailwind CSS:
+A URL such as `/product/show` is rewritten to the front controller, which loads `ProductController` and calls `show`.
 
-   ```bash
-   npm run build
-   ```
+### Order lifecycle
 
-4. Configura la conexión a la base de datos en `config/Database.php`:
+```mermaid
+flowchart LR
+    S{Enough stock<br/>for every item?} -- Yes --> P[Pending]
+    S -- No --> X[Order rejected]
+    P --> R[Preparing] --> L[Ready to ship] --> E[Shipped]
+```
 
-   ```php
-   define("SERVER", "localhost");
-   define("DATABASE", "nombre_de_la_base_de_datos");
-   define("USERNAME", "tu_usuario");
-   define("PASSWORD", "tu_contraseña");
-   ```
+The administrator sets the state of each order.
 
-5. Ejecuta el script SQL `database/database.sql` en tu servidor MySQL para crear la base de datos y las tablas necesarias.
+### Design decisions
+- **No framework**: a small, readable codebase where each layer has one job.
+- **Single database connection** shared through a Singleton.
+- **Passwords hashed** with bcrypt.
+- **Parameterized queries**: values coming from requests reach the database through prepared statements.
+- **Access checks on the server**: admin actions require the admin role, and customers can open only their own orders.
 
-6. Crea la carpeta `uploads` dentro de `public/img` y asegúrate de darle permisos de lectura/escritura al servidor — se usa para almacenar las imágenes de los productos.
+## Data model
 
-## Iniciar el proyecto
+```mermaid
+erDiagram
+    usuarios ||--o{ pedidos : places
+    pedidos ||--|{ pedidos_has_productos : contains
+    productos ||--o{ pedidos_has_productos : "appears in"
+    categorias ||--o{ productos : groups
+```
 
-El proyecto fue diseñado para practicar Virtual Hosts de Apache, por lo que se necesita configurar uno para acceder a la aplicación.
+## Tech stack
 
-<details>
-<summary><strong>Configuración en Windows (XAMPP)</strong></summary>
+| Layer | Technology |
+|---|---|
+| Backend | PHP (MVC), Composer autoloading, Apache |
+| Data | MySQL (InnoDB, foreign keys) |
+| Styling | Tailwind CSS, PostCSS |
 
-1. Verifica que esta línea esté descomentada en `httpd.conf`:
+## Getting started
 
-   ```bash
-   LoadModule vhost_alias_module modules/mod_vhost_alias.so
-   ```
+### Prerequisites
+- PHP, Composer and Apache
+- A MySQL server
+- Node.js and npm (to compile Tailwind CSS)
 
-2. En `apache/conf/extra/httpd-vhosts.conf`, agrega:
+### Installation
 
-   ```apache
-   <VirtualHost *:80>
-       DocumentRoot "C:\xampp\htdocs\nombre_del_proyecto\public"
-       ServerName nombre_del_proyecto.test
-       <Directory "C:\xampp\htdocs\nombre_del_proyecto\public">
-           DirectoryIndex index.php
-           Options Indexes FollowSymLinks
-           AllowOverride All
-           Require all granted
-       </Directory>
-   </VirtualHost>
-   ```
+```bash
+git clone https://github.com/maalvarezmu/ecommerce-php-mysql.git
+cd ecommerce-php-mysql
+composer install
+npm install
+npm run build
+```
 
-3. Edita `C:\Windows\System32\drivers\etc\hosts` y agrega:
+### Configuration
 
-   ```bash
-   127.0.0.1 nombre_del_proyecto.test
-   ```
+1. Set your credentials in `config/Database.php`.
+2. Run `database/database.sql`, replacing `nombre_de_la_base_de_datos` with your database name.
+3. Create `public/img/uploads` with write permission for the web server.
+4. Register your first user, then run the final `UPDATE` statement of the SQL script to make it an administrator.
 
-4. Reinicia Apache y accede a `http://nombre_del_proyecto.test`.
+### Apache virtual host
 
-</details>
+```apache
+<VirtualHost *:80>
+    ServerName store.test
+    DocumentRoot "/path/to/ecommerce-php-mysql/public"
+    <Directory "/path/to/ecommerce-php-mysql/public">
+        DirectoryIndex index.php
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
 
-<details>
-<summary><strong>Configuración en Linux (httpd)</strong></summary>
+Add `127.0.0.1 store.test` to your hosts file, restart Apache and open `http://store.test`.
 
-1. En `/etc/httpd/conf/httpd.conf`, agrega:
+## Project structure
 
-   ```apache
-   <VirtualHost *:80>
-       DocumentRoot "/var/www/html/nombre_del_proyecto/public"
-       ServerName nombre_del_proyecto.test
-       ServerAlias www.nombre_del_proyecto.test
-       <Directory "/var/www/html/nombre_del_proyecto/public">
-           Options Indexes FollowSymLinks
-           AllowOverride all
-           Require all granted
-           DirectoryIndex index.php
-       </Directory>
-   </VirtualHost>
-   ```
+```text
+config/          Database connection and defaults
+controllers/     Request handling
+models/          Data access
+views/           HTML templates
+helpers/         Shared utilities and permission checks
+public/          Front controller, styles and images
+database/        SQL schema
+```
 
-2. Edita `/etc/hosts` y agrega:
+## Context and credits
 
-   ```bash
-   127.0.0.1   www.nombre_del_proyecto.test nombre_del_proyecto.test
-   ```
+Images from [Pexels](https://www.pexels.com/license/).
 
-3. Reinicia Apache:
+## License
 
-   ```bash
-   sudo systemctl restart httpd
-   ```
-
-4. Accede a `http://nombre_del_proyecto.test`.
-
-</details>
-
-## Construido con
-
-- [PHP](https://www.php.net/) — Lenguaje de backend
-- [MySQL](https://www.mysql.com/) — Gestor de base de datos
-- [Tailwind CSS](https://tailwindcss.com/) — Framework CSS
-
-## Más vistas previas
-
-![Vista previa 2](./public/img/preview2.png)
-![Vista previa 3](./public/img/preview3.png)
-
-## Contribuyendo
-
-Aprecio cualquier sugerencia para mejorar el contenido de este proyecto. Si deseas contribuir, por favor crea un "issue" en el repositorio o contáctame directamente. Valoraré tus aportes para mejorar este repositorio.
-
-## Licencia proyecto
-
-Los códigos incluidos en este proyecto están bajo la Licencia MIT. Para obtener más información, consulta el archivo [LICENSE](LICENSE) en la raíz del repositorio.
-
-## Licencia de terceros
-
-Las imágenes utilizadas en este proyecto han sido obtenidas de Pexels.com, un sitio web que ofrece fotos de alta calidad de dominio público sin restricciones de licencia. Aunque no es necesario dar atribución en muchos casos, quiero reconocer y agradecer a la comunidad de Pexels por proporcionar recursos visuales gratuitos.
-
-Para obtener más información sobre la licencia de las imágenes específicas utilizadas en este proyecto, consulta las políticas de licencia en el sitio web de Pexels: [Pexels License](https://www.pexels.com/license/).
-
+Released under the MIT License. See [LICENSE](LICENSE).
