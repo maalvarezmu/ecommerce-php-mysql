@@ -1,7 +1,7 @@
 {
   "name": "tienda-linea",
   "version": "1.0.0",
-  "description": "Proyecto de tienda en línea",
+  "description": "Online clothing store: PHP MVC without a framework, MySQL and Tailwind CSS",
   "main": "index.js",
   "scripts": {
     "dev": "postcss ./public/css/input.css -o ./public/css/output.css --watch",

@@ -1,0 +1,25 @@
+From 8cf03227b58fecac8557a63c88f0726cb623069a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Mateo=20=C3=81lvarez=20Murillo?= <maalvarezmu@unal.edu.co>
+Date: Sun, 13 Dec 2026 16:06:47 -0500
+Subject: [PATCH] Update package description
+
+---
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/package.json b/package.json
+index 2cc2de1..123380b 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "tienda-linea",
+   "version": "1.0.0",
+-  "description": "Proyecto de tienda en línea",
++  "description": "Online clothing store: PHP MVC without a framework, MySQL and Tailwind CSS",
+   "main": "index.js",
+   "scripts": {
+     "dev": "postcss ./public/css/input.css -o ./public/css/output.css --watch",
+-- 
+2.43.0
+
